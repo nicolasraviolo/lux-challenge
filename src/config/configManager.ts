@@ -10,7 +10,6 @@ interface EnvConfig {
     baseUrl: string;
 }
 
-// Dictionary containing the exact URLs required by the challenge
 const environments: Record<Environment, EnvConfig> = {
     local: { baseUrl: 'http://localhost:4000/fashionhub/' },
     staging: { baseUrl: 'https://staging-env/fashionhub/' },
@@ -18,10 +17,7 @@ const environments: Record<Environment, EnvConfig> = {
 };
 
 export class ConfigManager {
-    /**
-     * Resolves the base URL by evaluating the CLI first, then the .env file fallback.
-     * @returns The base URL string for the active environment.
-     */
+
     public static getBaseUrl(): string {
         const envFromCLI = process.env.TEST_ENV;
         const envFromFile = process.env.DEFAULT_ENV;
@@ -42,9 +38,7 @@ export class ConfigManager {
 
     }
 
-    /**
-     * Type Guard to ensure the provided string is a valid Environment.
-     */
+
     private static isValidEnv(env: string): boolean {
         return ['local', 'staging', 'production'].includes(env);
     }

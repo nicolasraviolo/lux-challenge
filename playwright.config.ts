@@ -8,11 +8,10 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
-  
+
   use: {
-    /* Injecting our dynamic base URL from the ConfigManager */
     baseURL: ConfigManager.getBaseUrl(),
-    
+
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -23,7 +22,7 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-    
+
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
@@ -32,6 +31,6 @@ export default defineConfig({
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     },
-  
+
   ],
 });
