@@ -2,7 +2,7 @@ import * as dotenv from 'dotenv';
 import * as path from 'path';
 
 // Load the .env file from the root of the project
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 export type Environment = 'local' | 'staging' | 'production';
 
@@ -39,6 +39,7 @@ export class ConfigManager {
         }
 
         return environments[activeEnv].baseUrl;
+
     }
 
     /**
@@ -46,5 +47,16 @@ export class ConfigManager {
      */
     private static isValidEnv(env: string): boolean {
         return ['local', 'staging', 'production'].includes(env);
+    }
+    public static getTestUser(): string {
+        return process.env.TEST_USER || 'demouser2';
+    }
+
+    public static getTestPassword(): string {
+        return process.env.TEST_PASSWORD || 'fashion1232';
+
+    }
+    public static getDisplayName(): string {
+        return process.env.TEST_USER_DISPLAY_NAME || 'testUser';
     }
 }
