@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  fashionhub-app:
+    image: pocketaces2/fashionhub-demo-app:latest
+    container_name: fashionhub-local
+    ports:
+      # Cambiamos "4000:80" a "4000:4000" (Puerto Host : Puerto Contenedor)
+      - "4000:4000"
+    restart: unless-stopped
